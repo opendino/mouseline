@@ -2,6 +2,10 @@
 
 All notable changes to MouseLine. Versions follow [Semantic Versioning](https://semver.org).
 
+## 0.1.3
+
+- Apple Silicon package built on an Intel GitHub Actions runner to avoid Apple Silicon runner capacity delays.
+
 ## 0.1.2
 
 - Apple Silicon release with the macOS 15 hostless URL fix and published SHA-256 checksum.
