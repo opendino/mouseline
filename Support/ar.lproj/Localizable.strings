@@ -142,6 +142,7 @@
 "Lock screen" = "قفل الشاشة";
 "macOS asks once for each app the script controls (Privacy & Security → Automation)." = "يسأل macOS مرة واحدة لكل تطبيق يتحكم فيه البرنامج النصي (الخصوصية والأمن ← الأتمتة).";
 "Match System" = "مطابقة النظام";
+"Maximize or restore window" = "تكبير النافذة أو استعادتها";
 "Maximize window" = "تكبير النافذة";
 "Media" = "الوسائط";
 "Middle button" = "الزر الأوسط";

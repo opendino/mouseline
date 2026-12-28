@@ -142,6 +142,7 @@
 "Lock screen" = "鎖定螢幕";
 "macOS asks once for each app the script controls (Privacy & Security → Automation)." = "對於腳本控制的每個 App，macOS 只會詢問一次（「隱私權與安全性」→「自動化」）。";
 "Match System" = "跟隨系統";
+"Maximize or restore window" = "最大化或還原視窗";
 "Maximize window" = "視窗放到最大";
 "Media" = "媒體";
 "Middle button" = "中鍵";

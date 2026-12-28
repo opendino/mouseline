@@ -142,6 +142,7 @@
 "Lock screen" = "Bloquear pantalla";
 "macOS asks once for each app the script controls (Privacy & Security → Automation)." = "macOS pregunta una vez por cada app que controla el script (Privacidad y seguridad → Automatización).";
 "Match System" = "Como el sistema";
+"Maximize or restore window" = "Maximizar o restaurar ventana";
 "Maximize window" = "Maximizar ventana";
 "Media" = "Multimedia";
 "Middle button" = "Botón central";

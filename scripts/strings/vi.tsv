@@ -290,3 +290,4 @@
 plist.NSAppleEventsUsageDescription: MouseLine chỉ gửi Apple Events khi bạn vẽ một cử chỉ được gán tác vụ “Chạy AppleScript”, để tập lệnh của bạn có thể điều khiển các ứng dụng khác.
 290: Đã tắt cử chỉ trong %@
 291: Đã bật cử chỉ trong %@
+292: Phóng to hoặc khôi phục cửa sổ

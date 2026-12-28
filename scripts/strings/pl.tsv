@@ -290,3 +290,4 @@
 plist.NSAppleEventsUsageDescription: MouseLine wysyła Apple Events tylko wtedy, gdy narysujesz gest powiązany z czynnością „Uruchom AppleScript”, aby Twój skrypt mógł sterować innymi aplikacjami.
 290: Gesty wyłączone w %@
 291: Gesty włączone w %@
+292: Maksymalizuj lub przywróć okno

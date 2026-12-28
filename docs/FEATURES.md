@@ -27,6 +27,7 @@ Status legend: ✅ done · 🚧 in progress · ⏳ later (needs a decision or ou
 |---|---|---|
 | Tile left/right, maximize, minimize, back/forward, shortcut, open app/URL, shell | ✅ | Back/forward: ⌘[ / ⌘] in Apple apps that ignore mouse buttons 4/5 (Safari, Finder, System Settings, App Store, Music, …), buttons 4/5 elsewhere |
 | **Window**: tile top/bottom, center, move to next display, full screen, close | ✅ | Accessibility API |
+| Maximize or restore window | ✅ | Repeat the gesture to restore the focused window's previous size and position |
 | **App**: hide, quit | ✅ | |
 | **System**: Mission Control, show desktop, lock screen, sleep display | ✅ | |
 | **Media**: play/pause, next/previous track, volume up/down, mute | ✅ | System-defined media key events |

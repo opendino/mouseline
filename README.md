@@ -75,6 +75,12 @@ combination.
 
 Window actions act on the focused window of the frontmost app.
 
+Assign **Maximize or restore window** to a gesture to fill the usable desktop without
+entering full screen. Repeat the gesture to return that window to its previous size and
+position, including a tiled half. MouseLine remembers each window separately while it
+runs. If you move or resize the window manually, the next gesture starts from that layout.
+
+
 **Back / Forward** send ⌘[ / ⌘] to Apple apps that ignore the extra mouse buttons
 (Safari, Safari Technology Preview, Finder, System Settings, App Store, Music, Podcasts, TV,
 Help Viewer) and mouse buttons 4 / 5 everywhere else: browsers and most other apps

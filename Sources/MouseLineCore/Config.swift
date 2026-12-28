@@ -52,6 +52,7 @@ public enum ActionKind: String, Codable, CaseIterable, Identifiable, Sendable {
     case tileTop
     case tileBottom
     case maximize
+    case toggleMaximize
     case center
     case moveToNextDisplay
     case toggleFullScreen
@@ -93,6 +94,7 @@ public enum ActionKind: String, Codable, CaseIterable, Identifiable, Sendable {
         case .tileTop: return "Tile window top"
         case .tileBottom: return "Tile window bottom"
         case .maximize: return "Maximize window"
+        case .toggleMaximize: return "Maximize or restore window"
         case .center: return "Center window"
         case .moveToNextDisplay: return "Move window to next display"
         case .toggleFullScreen: return "Toggle full screen"
@@ -123,7 +125,7 @@ public enum ActionKind: String, Codable, CaseIterable, Identifiable, Sendable {
     public var category: ActionCategory {
         switch self {
         case .none: return .none
-        case .tileLeft, .tileRight, .tileTop, .tileBottom, .maximize, .center,
+        case .tileLeft, .tileRight, .tileTop, .tileBottom, .maximize, .toggleMaximize, .center,
              .moveToNextDisplay, .toggleFullScreen, .minimize, .closeWindow:
             return .window
         case .hideApp, .quitApp, .openApplication: return .app

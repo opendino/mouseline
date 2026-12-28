@@ -290,4 +290,5 @@
 289	This file is not a MouseLine settings file.
 290	Gestures off in %@
 291	Gestures on in %@
+292	Maximize or restore window
 plist.NSAppleEventsUsageDescription	MouseLine sends Apple Events only when you draw a gesture bound to a “Run AppleScript” action, so that your script can control other apps.

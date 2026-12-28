@@ -2,21 +2,14 @@
 
 All notable changes to MouseLine. Versions follow [Semantic Versioning](https://semver.org).
 
-## 0.1.3
+## 0.1.4
 
-- Apple Silicon package built on an Intel GitHub Actions runner to avoid Apple Silicon runner capacity delays.
-
-## 0.1.2
-
-- Apple Silicon release with the macOS 15 hostless URL fix and published SHA-256 checksum.
-
-## 0.1.1
-
-- Fixed hostless mouseline:toggle URL parsing on macOS 15.
-- Release builds now target Apple Silicon (arm64) and publish a SHA-256 checksum.
+- Added Maximize or restore window. The first gesture fills the usable desktop and the next gesture restores the previous frame.
 
 ## Unreleased
 
+- Added “Maximize or restore window” (`toggleMaximize`) to switch between the usable
+  desktop and the window's previous frame with one gesture. The default Up gesture is unchanged.
 - Install script: `curl -fsSL https://raw.githubusercontent.com/opendino/mouseline/main/install.sh | bash`
   installs or updates MouseLine without the Gatekeeper warning.
 - Releases are signed with a fixed project certificate, so updates keep the Accessibility

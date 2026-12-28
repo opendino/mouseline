@@ -142,6 +142,7 @@
 "Lock screen" = "화면 잠금";
 "macOS asks once for each app the script controls (Privacy & Security → Automation)." = "macOS는 스크립트가 제어하는 앱마다 한 번씩 묻습니다(개인정보 보호 및 보안 → 자동화).";
 "Match System" = "시스템 설정과 동일";
+"Maximize or restore window" = "윈도우 최대화 또는 복원";
 "Maximize window" = "윈도우 최대화";
 "Media" = "미디어";
 "Middle button" = "가운데 버튼";

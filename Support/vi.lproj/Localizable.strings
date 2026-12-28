@@ -142,6 +142,7 @@
 "Lock screen" = "Khóa màn hình";
 "macOS asks once for each app the script controls (Privacy & Security → Automation)." = "macOS hỏi một lần cho mỗi ứng dụng mà tập lệnh điều khiển (Quyền riêng tư & Bảo mật → Tự động hóa).";
 "Match System" = "Theo hệ thống";
+"Maximize or restore window" = "Phóng to hoặc khôi phục cửa sổ";
 "Maximize window" = "Phóng to cửa sổ";
 "Media" = "Phương tiện";
 "Middle button" = "Nút giữa";

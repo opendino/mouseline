@@ -18,6 +18,7 @@ enum ActionRunner {
         case .tileTop: WindowManager.perform(.tileTop)
         case .tileBottom: WindowManager.perform(.tileBottom)
         case .maximize: WindowManager.perform(.maximize)
+        case .toggleMaximize: WindowManager.perform(.toggleMaximize)
         case .center: WindowManager.perform(.center)
         case .moveToNextDisplay: WindowManager.perform(.moveToNextDisplay)
         case .toggleFullScreen: WindowManager.perform(.toggleFullScreen)

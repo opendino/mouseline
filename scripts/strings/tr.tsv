@@ -290,3 +290,4 @@ plist.NSAppleEventsUsageDescription	MouseLine, Apple Events'i yalnızca “Apple
 289	Bu dosya bir MouseLine ayar dosyası değil.
 290: Jestler %@ içinde kapalı
 291: Jestler %@ içinde açık
+292: Pencereyi büyüt veya eski hâline getir

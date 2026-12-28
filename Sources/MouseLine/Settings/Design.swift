@@ -115,6 +115,7 @@ extension ActionKind {
         case .tileTop: return "rectangle.tophalf.filled"
         case .tileBottom: return "rectangle.bottomhalf.filled"
         case .maximize: return "arrow.up.left.and.arrow.down.right"
+        case .toggleMaximize: return "rectangle.on.rectangle"
         case .center: return "rectangle.center.inset.filled"
         case .moveToNextDisplay: return "display.2"
         case .toggleFullScreen: return "arrow.up.backward.and.arrow.down.forward.rectangle"

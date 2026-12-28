@@ -1,5 +1,6 @@
 import AppKit
 import ApplicationServices
+import MouseLineCore
 import os
 
 private let log = Logger(subsystem: "app.mouseline", category: "windows")
@@ -13,9 +14,11 @@ private let log = Logger(subsystem: "app.mouseline", category: "windows")
 enum WindowManager {
     enum Operation {
         case tileLeft, tileRight, tileTop, tileBottom
-        case maximize, center, moveToNextDisplay
+        case maximize, toggleMaximize, center, moveToNextDisplay
         case minimize, toggleFullScreen, close
     }
+
+    private static var maximizer = WindowMaximizer<AXUIElement>()
 
     static func perform(_ op: Operation) {
         guard let window = focusedWindow() else {
@@ -36,7 +39,7 @@ enum WindowManager {
         case .moveToNextDisplay:
             moveToNextDisplay(window)
             return
-        case .tileLeft, .tileRight, .tileTop, .tileBottom, .maximize, .center:
+        case .tileLeft, .tileRight, .tileTop, .tileBottom, .maximize, .toggleMaximize, .center:
             break
         }
 
@@ -51,6 +54,14 @@ enum WindowManager {
         // Accessibility coordinates have a top-left origin, so the bottom half starts at midY.
         case .tileBottom: target = CGRect(x: area.minX, y: area.midY, width: area.width, height: area.height / 2)
         case .maximize: target = area
+        case .toggleMaximize:
+            // A native full-screen Space owns its window geometry.
+            guard !isFullScreen(window) else { return }
+            maximizer.toggle(window, current: current, area: area) { requested in
+                setFrame(requested, of: window)
+                return frame(of: window)
+            }
+            return
         case .center: target = centered(current.size, in: area)
         case .minimize, .toggleFullScreen, .close, .moveToNextDisplay: return
         }
@@ -73,6 +84,13 @@ enum WindowManager {
         setFrame(proportionalFrame(current, from: from, to: to), of: window)
     }
 
+    private static func isFullScreen(_ window: AXUIElement) -> Bool {
+        var value: CFTypeRef?
+        guard AXUIElementCopyAttributeValue(window, "AXFullScreen" as CFString, &value) == .success,
+              let value, CFGetTypeID(value) == CFBooleanGetTypeID() else { return false }
+        return CFBooleanGetValue((value as! CFBoolean))
+    }
+
     /// Uses the AXFullScreen attribute when the window supports setting it (standard Cocoa
     /// windows do); otherwise presses the green full-screen button, which is what a user
     /// would do and works for apps that only expose the button.
@@ -80,13 +98,7 @@ enum WindowManager {
         let attribute = "AXFullScreen" as CFString
         var settable: DarwinBoolean = false
         if AXUIElementIsAttributeSettable(window, attribute, &settable) == .success, settable.boolValue {
-            var value: CFTypeRef?
-            var isFullScreen = false
-            if AXUIElementCopyAttributeValue(window, attribute, &value) == .success,
-               let value, CFGetTypeID(value) == CFBooleanGetTypeID() {
-                isFullScreen = CFBooleanGetValue((value as! CFBoolean))
-            }
-            let newValue = isFullScreen ? kCFBooleanFalse : kCFBooleanTrue
+            let newValue = isFullScreen(window) ? kCFBooleanFalse : kCFBooleanTrue
             if let newValue, AXUIElementSetAttributeValue(window, attribute, newValue) == .success { return }
         }
         press(buttonAttribute: kAXFullScreenButtonAttribute, of: window)
@@ -111,20 +123,6 @@ enum WindowManager {
         let width = min(size.width, area.width)
         let height = min(size.height, area.height)
         return CGRect(x: area.midX - width / 2, y: area.midY - height / 2, width: width, height: height)
-    }
-
-    /// Maps `rect` from one area to another, keeping its relative position and size,
-    /// then clamps the result so it lies entirely inside `to`.
-    static func proportionalFrame(_ rect: CGRect, from: CGRect, to: CGRect) -> CGRect {
-        let scaleX = to.width / from.width
-        let scaleY = to.height / from.height
-        let width = min(rect.width * scaleX, to.width)
-        let height = min(rect.height * scaleY, to.height)
-        var x = to.minX + (rect.minX - from.minX) * scaleX
-        var y = to.minY + (rect.minY - from.minY) * scaleY
-        x = min(max(x, to.minX), to.maxX - width)
-        y = min(max(y, to.minY), to.maxY - height)
-        return CGRect(x: x, y: y, width: width, height: height)
     }
 
     // MARK: - Accessibility helpers

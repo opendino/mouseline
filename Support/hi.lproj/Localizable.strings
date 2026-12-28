@@ -142,6 +142,7 @@
 "Lock screen" = "स्क्रीन लॉक करें";
 "macOS asks once for each app the script controls (Privacy & Security → Automation)." = "स्क्रिप्ट जिस भी ऐप को नियंत्रित करती है, macOS उसके लिए एक बार पूछता है (गोपनीयता और सुरक्षा → ऑटोमेशन)।";
 "Match System" = "सिस्टम के अनुसार";
+"Maximize or restore window" = "विंडो बड़ी करें या पहले जैसी करें";
 "Maximize window" = "विंडो बड़ी करें";
 "Media" = "मीडिया";
 "Middle button" = "बीच वाला बटन";
