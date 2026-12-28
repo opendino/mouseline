@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Builds a distributable release: dist/MouseLine-<version>.dmg.
+# Builds an Apple Silicon release: dist/MouseLine-<version>.dmg.
 #
 #   scripts/make-release.sh
 #       Ad hoc signed, not notarized. Fine for testing; users get a Gatekeeper warning.
@@ -64,7 +64,7 @@ fi
 # --- Build ------------------------------------------------------------------
 
 echo "==> Building MouseLine $VERSION"
-CONFIG=release SIGN_IDENTITY="$IDENTITY" scripts/build-app.sh
+ARCHS=arm64 CONFIG=release SIGN_IDENTITY="$IDENTITY" scripts/build-app.sh
 
 built_version="$(/usr/libexec/PlistBuddy -c "Print :CFBundleShortVersionString" "$APP/Contents/Info.plist")"
 if [[ "$built_version" != "$VERSION" ]]; then

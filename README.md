@@ -85,7 +85,7 @@ Default bindings: **Left** / **Right** tile the window, **Up** maximizes, **Down
 
 ## Installation
 
-Requirements: macOS 13 or later, on Apple Silicon or Intel.
+New release downloads require macOS 13 or later on Apple Silicon. The original 0.1.0 release also supports Intel.
 
 1. Install MouseLine in one of three ways:
    - **Install script** (recommended until MouseLine is notarized):
@@ -337,7 +337,7 @@ welcome as pull requests; native speakers reviewing the existing ones are even m
 
 ## Releasing
 
-`scripts/make-release.sh` builds a universal release app and packs it into
+`scripts/make-release.sh` builds an Apple Silicon release app and packs it into
 `dist/MouseLine-<version>.dmg` (the app plus a link to `/Applications`). The version is
 `CFBundleShortVersionString` from `Support/Info.plist`; bump it (and `CFBundleVersion`)
 first. The script prints the DMG path and its SHA-256.

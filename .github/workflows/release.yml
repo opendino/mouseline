@@ -12,7 +12,9 @@ permissions:
 
 jobs:
   package:
-    runs-on: macos-26-intel
+    runs-on: macos-15
+    env:
+      DEVELOPER_DIR: /Applications/Xcode_26.3.app/Contents/Developer
     environment: release-signing
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -55,6 +57,7 @@ jobs:
             [[ "$fingerprint" == AE41D52ACE7322C2010108107D85201AE330CD4216B1142696BA5EF2EDA2E192 ]] || { echo "::error::Unexpected signing certificate"; exit 1; }
           fi
           SIGN_IDENTITY="$identity" scripts/make-release.sh
+          [[ "$(lipo -archs build/MouseLine.app/Contents/MacOS/MouseLine)" == arm64 ]] || exit 1
           codesign --verify --strict --all-architectures \
             -R="identifier \"app.mouseline\" and certificate leaf = H\"$identity\"" build/MouseLine.app
           codesign -d -r- build/MouseLine.app

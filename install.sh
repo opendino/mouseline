@@ -80,6 +80,13 @@ main() {
   [[ -d "$mount/MouseLine.app" ]] || fail "$name does not contain MouseLine.app."
   codesign --verify --strict "$mount/MouseLine.app" || fail "MouseLine.app in $name has a broken signature."
 
+  # Check before quitting or replacing a working copy. Rosetta reports x86_64
+  # for uname, so check the hardware as well as the process architecture.
+  if [[ "$(uname -m)" == x86_64 && "$(sysctl -n hw.optional.arm64 2>/dev/null || true)" != 1 ]]; then
+    file -b "$mount/MouseLine.app/Contents/MacOS/MouseLine" | grep -q x86_64 ||
+      fail "This release requires Apple Silicon. Your installed copy is unchanged."
+  fi
+
   # --- Install ----------------------------------------------------------------
   # Only the copy being replaced has to quit; one running from elsewhere can stay.
   local running="$app/Contents/MacOS/MouseLine"
