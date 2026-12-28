@@ -125,10 +125,9 @@ trust the download:
 
 You only have to do this once per installed version. Notarized releases open normally.
 
-macOS ties the Accessibility permission to the app's signature. Releases after 0.1.0 are
-all signed with the same project certificate, so updates keep the permission. Coming from
-0.1.0, which was signed ad hoc, grant it once more: remove MouseLine from the Accessibility
-list (−) and add it again.
+Updates signed with the same project certificate should retain Accessibility access.
+When upgrading from the ad hoc 0.1.0 release, you may need to remove MouseLine from
+the Accessibility list (−) and add it again once.
 
 ### Uninstalling
 
@@ -373,24 +372,21 @@ described under [If macOS blocks the app](#if-macos-blocks-the-app).
 
 ### Release signing without a Developer ID
 
-Until there is a Developer ID, GitHub Actions signs releases with the project's own
-self-signed certificate. It does not satisfy Gatekeeper, but it never changes, so the
-Accessibility permission survives updates (an ad hoc signature changes with every build).
+The Release workflow signs the app with a fixed, self-signed certificate. Gatekeeper
+can still warn on first launch. Keep the same certificate across releases.
 
-1. Create it once, which also stores it as the repository secrets `RELEASE_SIGNING_P12`
-   and `RELEASE_SIGNING_P12_PASSWORD` (needs `gh` with access to the repository):
-
-   ```bash
-   scripts/make-release-cert.sh --set-secrets
-   ```
-
-2. Back up `~/.mouseline-release-signing` (a password manager is a good place). Losing it
-   means a new signature and one more Accessibility prompt for every user; anyone who has
-   it can sign apps that macOS treats as MouseLine, so never commit it.
-
-`.github/workflows/release.yml` imports it with `scripts/import-release-cert.sh`; without
-the secrets (forks) it signs ad hoc. Run the workflow by hand (*Actions → Release → Run
-workflow*) for a dry run that builds and signs the DMG without publishing it.
+1. Create the GitHub Actions environment `release-signing` and restrict deployments to
+   the `main` branch and `v*` tags. Only trusted maintainers should be able to push them.
+2. On first setup, run `scripts/make-release-cert.sh --set-secrets` from a trusted checkout.
+   It stores `RELEASE_SIGNING_P12` and `RELEASE_SIGNING_P12_PASSWORD` in that environment.
+   Back up `~/.mouseline-release-signing` securely. For an existing project, restore the
+   original files before running this command. The official workflow checks the certificate
+   fingerprint to prevent accidental replacement.
+3. Use **Actions → Release → Run workflow** on `main` for a dry run. It uploads a test
+   artifact without publishing a release. Missing signing credentials stop the build.
+4. Push the matching version tag to publish. The publishing job verifies the DMG
+   checksum before attaching the DMG and its `.sha256` file to the release. The same
+   SHA-256 appears in the release notes.
 
 ## Roadmap
 
