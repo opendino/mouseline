@@ -2,6 +2,10 @@
 
 All notable changes to MouseLine. Versions follow [Semantic Versioning](https://semver.org).
 
+## 0.1.5
+
+- Expanded the README with setup instructions and a detailed explanation of Maximize or restore window.
+
 ## 0.1.4
 
 - Added “Maximize or restore window” (`toggleMaximize`) to switch between the usable
