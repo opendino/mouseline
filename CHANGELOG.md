@@ -2,6 +2,11 @@
 
 All notable changes to MouseLine. Versions follow [Semantic Versioning](https://semver.org).
 
+## 0.1.1
+
+- Fixed hostless mouseline:toggle URL parsing on macOS 15.
+- Release builds now target Apple Silicon (arm64) and publish a SHA-256 checksum.
+
 ## Unreleased
 
 - Install script: `curl -fsSL https://raw.githubusercontent.com/opendino/mouseline/main/install.sh | bash`
