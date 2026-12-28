@@ -4,8 +4,10 @@ import Testing
 
 @Test func stableVersionsCompareNumericallyAndRequireCanonicalTriplets() throws {
     let installed = try #require(UpdateVersion("0.1.9"))
-    #expect(try #require(UpdateVersion("0.1.10")) > installed)
-    #expect(try #require(UpdateVersion("1.0.0")) > installed)
+    let ten = try #require(UpdateVersion("0.1.10"))
+    let one = try #require(UpdateVersion("1.0.0"))
+    #expect(ten > installed)
+    #expect(one > installed)
     for malformed in ["", "1.2", "1..2.3", "1.2.3.", "01.2.3", "+1.2.3", "-1.2.3", "v1.2.3",
                       "1.2.3-rc.1", "1.2.3+build", "１.2.3", "99999999999999999999.2.3"] {
         #expect(UpdateVersion(malformed) == nil)
@@ -18,8 +20,10 @@ import Testing
     #expect(newer.version.description == "0.1.10")
     #expect(newer.imageName == "MouseLine-0.1.10.dmg")
     #expect(newer.checksumURL.lastPathComponent == newer.imageName + ".sha256")
-    #expect(try UpdateRelease.newer(in: releaseJSON(tag: "v0.1.7"), than: installed) == nil)
-    #expect(try UpdateRelease.newer(in: releaseJSON(tag: "v0.1.6"), than: installed) == nil)
+    let current = try UpdateRelease.newer(in: releaseJSON(tag: "v0.1.7"), than: installed)
+    let old = try UpdateRelease.newer(in: releaseJSON(tag: "v0.1.6"), than: installed)
+    #expect(current == nil)
+    #expect(old == nil)
     for rejected in [
         try releaseJSON(tag: "v0.1.10-rc.1"), try releaseJSON(tag: "0.1.10"),
         try releaseJSON(prerelease: true), try releaseJSON(draft: true),
@@ -69,8 +73,8 @@ import Testing
         if let type { headers["Content-Type"] = type }
         return try #require(HTTPURLResponse(url: url, statusCode: 200, httpVersion: "HTTP/1.1", headerFields: headers))
     }
-    #expect(try UpdateClient.imageMetadata(response(length: "12", type: "application/octet-stream; charset=binary")) == 12)
-    #expect(try UpdateClient.imageMetadata(response(length: "12", type: "application/x-apple-diskimage")) == 12)
+    #expect((try? UpdateClient.imageMetadata(response(length: "12", type: "application/octet-stream; charset=binary"))) == 12)
+    #expect((try? UpdateClient.imageMetadata(response(length: "12", type: "application/x-apple-diskimage"))) == 12)
     for invalid in [
         (nil, "application/octet-stream"),
         ("0", "application/octet-stream"),

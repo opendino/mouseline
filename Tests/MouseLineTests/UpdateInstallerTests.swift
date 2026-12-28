@@ -16,14 +16,14 @@ struct UpdateInstallerTests {
         try contents.write(to: settings)
         try await fixture.install(image) { destination, staging in
             #expect(destination.path == fixture.app.path)
-            #expect(try Fixture.version(destination) == "0.1.8")
-            #expect(try Fixture.version(staging.appendingPathComponent("MouseLine.app")) == "0.1.7")
+            #expect((try? Fixture.version(destination)) == "0.1.8")
+            #expect((try? Fixture.version(staging.appendingPathComponent("MouseLine.app"))) == "0.1.7")
             #if arch(arm64)
             try Fixture.run("/usr/bin/env", [destination.appendingPathComponent("Contents/MacOS/MouseLine").path])
             #endif
         }
-        #expect(try Fixture.version(fixture.app) == "0.1.8")
-        #expect(try Data(contentsOf: settings) == contents)
+        #expect((try? Fixture.version(fixture.app)) == "0.1.8")
+        #expect((try? Data(contentsOf: settings)) == contents)
         try fixture.expectNoStaging()
     }
 
@@ -33,7 +33,7 @@ struct UpdateInstallerTests {
         let image = try fixture.makeImage(exitCode: 23)
         await #expect(throws: UpdateFailure.relaunch) {
             try await fixture.install(image) { destination, _ in
-                #expect(try Fixture.version(destination) == "0.1.8")
+                #expect((try? Fixture.version(destination)) == "0.1.8")
                 #if arch(arm64)
                 try Fixture.run("/usr/bin/env", [destination.appendingPathComponent("Contents/MacOS/MouseLine").path])
                 #else
@@ -41,7 +41,7 @@ struct UpdateInstallerTests {
                 #endif
             }
         }
-        #expect(try Fixture.version(fixture.app) == "0.1.7")
+        #expect((try? Fixture.version(fixture.app)) == "0.1.7")
         try fixture.expectNoStaging()
     }
 
@@ -57,7 +57,7 @@ struct UpdateInstallerTests {
             }
             Issue.record("Expected rollback to fail after the destination moved")
         } catch UpdateFailure.rollback(let backup) {
-            #expect(try Fixture.version(backup) == "0.1.7")
+            #expect((try? Fixture.version(backup)) == "0.1.7")
         } catch {
             Issue.record("Missing backup location: \(error)")
         }
@@ -99,7 +99,7 @@ struct UpdateInstallerTests {
         await #expect(throws: UpdateFailure.diskImage) {
             try await fixture.install(brokenImage, launch: unexpectedLaunch)
         }
-        #expect(try Fixture.version(fixture.app) == "0.1.7")
+        #expect((try? Fixture.version(fixture.app)) == "0.1.7")
         try fixture.expectNoStaging()
     }
 }
@@ -120,7 +120,7 @@ struct UpdateTransactionTests {
             }
         )
         #expect(kept)
-        #expect(try Fixture.version(fixture.app) == "0.1.8")
+        #expect((try? Fixture.version(fixture.app)) == "0.1.8")
         try FileManager.default.removeItem(at: staging)
         #expect(!FileManager.default.fileExists(atPath: staging.path))
     }
@@ -138,7 +138,7 @@ struct UpdateTransactionTests {
                 staging: staging, launch: { _, _ in throw UpdateFailure.relaunch }
             )
         }
-        #expect(try Fixture.version(fixture.app) == "0.1.7")
+        #expect((try? Fixture.version(fixture.app)) == "0.1.7")
         #expect(FileManager.default.fileExists(atPath: prepared.path))
         try FileManager.default.removeItem(at: staging)
     }
@@ -160,7 +160,7 @@ struct UpdateTransactionTests {
             )
             Issue.record("Expected rollback to preserve the backup")
         } catch UpdateFailure.rollback(let backup) {
-            #expect(try Fixture.version(backup) == "0.1.7")
+            #expect((try? Fixture.version(backup)) == "0.1.7")
             #expect(FileManager.default.fileExists(atPath: backup.path))
         }
     }

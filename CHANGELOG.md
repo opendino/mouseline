@@ -2,6 +2,10 @@
 
 All notable changes to MouseLine. Versions follow [Semantic Versioning](https://semver.org).
 
+## 0.1.8
+
+- Fixed Swift Testing compatibility in the updater transaction suite while retaining the verified updater safeguards.
+
 ## 0.1.7
 
 - Added **Check for Updates…** to Settings → General. Enabling automatic checks starts
