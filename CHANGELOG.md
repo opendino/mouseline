@@ -2,6 +2,10 @@
 
 All notable changes to MouseLine. Versions follow [Semantic Versioning](https://semver.org).
 
+## 0.1.2
+
+- Apple Silicon release with the macOS 15 hostless URL fix and published SHA-256 checksum.
+
 ## 0.1.1
 
 - Fixed hostless mouseline:toggle URL parsing on macOS 15.
