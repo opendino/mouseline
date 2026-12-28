@@ -23,8 +23,15 @@ public enum URLCommand: Equatable, Sendable {
 
     public init?(url: URL) {
         guard url.scheme?.lowercased() == Self.scheme else { return nil }
-        // mouseline://toggle → host "toggle"; mouseline:toggle → no host, path "toggle".
-        let parts = ([url.host ?? ""] + url.path.split(separator: "/").map(String.init))
+        let host = url.host ?? ""
+        var path = url.path
+        // On macOS 15 URL.path can be empty for a hostless URL like mouseline:toggle.
+        // Only recover a missing path. Keep the usual mouseline:// routes unchanged.
+        if host.isEmpty, path.isEmpty, let components = URLComponents(string: url.absoluteString),
+           components.host == nil {
+            path = components.path
+        }
+        let parts = ([host] + path.split(separator: "/").map(String.init))
             .map { $0.lowercased() }
             .filter { !$0.isEmpty }
         guard let command = parts.first else { return nil }

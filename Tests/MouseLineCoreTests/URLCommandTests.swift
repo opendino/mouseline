@@ -19,6 +19,25 @@ struct URLCommandTests {
         #expect(command("mouseline://welcome") == .openWelcome)
     }
 
+    @Test func shortFormMatchesStandardCommands() {
+        for route in ["toggle", "enable", "disable", "toggle-app", "settings/calibration", "welcome"] {
+            let standard = command("mouseline://" + route)
+            #expect(standard != nil)
+            #expect(command("mouseline:" + route) == standard)
+        }
+        #expect(command("MouseLine:Toggle?source=test#example") == .setEnabled(nil))
+        #expect(command("mouseline:settings/gestures?pane=general") == .openSettings(pane: "gestures"))
+    }
+
+    @Test func missingOrInvalidCommandsStayInactive() {
+        #expect(command("mouseline:") == nil)
+        #expect(command("mouseline:?toggle") == nil)
+        #expect(command("mouseline:#toggle") == nil)
+        #expect(command("mouseline:run-script") == nil)
+        #expect(command("other:toggle") == nil)
+        #expect(command("mouseline://unknown/toggle") == nil)
+    }
+
     @Test func rejectsUnknownInput() {
         #expect(command("mouseline://run-script") == nil)
         #expect(command("mouseline://") == nil)
