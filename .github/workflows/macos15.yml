@@ -14,7 +14,7 @@ permissions:
 
 jobs:
   test:
-    runs-on: macos-15
+    runs-on: macos-15-intel
     env:
       DEVELOPER_DIR: /Applications/Xcode_26.3.app/Contents/Developer
     steps:
@@ -24,7 +24,7 @@ jobs:
       - name: Check the test environment and URL behavior
         run: |
           sw_vers
-          test "$(uname -m)" = arm64
+          uname -m
           swift -e 'import Foundation
             let url = URL(string: "mouseline:toggle")!
             print("URL.path =", url.path.debugDescription)
