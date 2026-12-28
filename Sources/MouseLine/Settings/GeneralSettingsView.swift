@@ -73,6 +73,8 @@ struct GeneralSettingsView: View {
             }
 
             Section {
+                Toggle("Check for updates automatically", isOn: $store.config.checkForUpdates)
+                    .help("Checks GitHub for a new release and offers a verified update.")
                 Toggle("Launch at login", isOn: Binding(get: { loginItem.enabled }, set: { loginItem.set($0) }))
                 if let error = loginItem.error {
                     Text(verbatim: error).font(.caption).foregroundStyle(.red)

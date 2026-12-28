@@ -20,6 +20,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     private let hud = HUD.shared
     private let settingsModel = SettingsModel()
     private let hotKeys = HotKeyCenter()
+    private var updater: UpdateController!
     private var monitor: GestureMonitor!
     private var statusItem: NSStatusItem!
     private var settingsWindow: NSWindow?
@@ -86,6 +87,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         let needsOnboarding = !store.config.onboardingCompleted || !Permissions.isAccessibilityTrusted
             || (AppMover.isAppBundle && !AppMover.isInApplicationsFolder && !store.config.onboardingCompleted)
         if needsOnboarding { openOnboarding() }
+        updater = UpdateController(store: store)
+        updater.checkIfEnabled()
         monitor.start()
     }
 

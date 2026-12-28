@@ -2,6 +2,10 @@
 
 All notable changes to MouseLine. Versions follow [Semantic Versioning](https://semver.org).
 
+## 0.1.6
+
+- Added an automatic update preference in Settings → General. MouseLine checks the latest GitHub release, verifies its SHA-256 checksum, and offers to install it directly.
+
 ## 0.1.5
 
 - Expanded the README with setup instructions and a detailed explanation of Maximize or restore window.

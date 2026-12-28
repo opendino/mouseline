@@ -396,6 +396,7 @@ public struct AppConfig: Codable, Equatable, Sendable {
     public var version: Int
     public var enabled: Bool
     public var onboardingCompleted: Bool
+    public var checkForUpdates: Bool
 
     // Triggering
     public var triggerButton: TriggerButton
@@ -433,7 +434,7 @@ public struct AppConfig: Codable, Equatable, Sendable {
     public var appBindings: [String: AppBindings]
 
     public init(
-        version: Int = 1, enabled: Bool = true, onboardingCompleted: Bool = false,
+        version: Int = 1, enabled: Bool = true, onboardingCompleted: Bool = false, checkForUpdates: Bool = false,
         triggerButton: TriggerButton = .right, requiredModifier: RequiredModifier = .none,
         toggleShortcut: KeyCombo? = nil,
         holdToOpenMenu: Bool = true, holdDelay: Double = 0.5, excludedApps: [ExcludedApp] = [],
@@ -450,6 +451,7 @@ public struct AppConfig: Codable, Equatable, Sendable {
         self.version = version
         self.enabled = enabled
         self.onboardingCompleted = onboardingCompleted
+        self.checkForUpdates = checkForUpdates
         self.triggerButton = triggerButton
         self.requiredModifier = requiredModifier
         self.toggleShortcut = toggleShortcut
@@ -597,6 +599,7 @@ public struct AppConfig: Codable, Equatable, Sendable {
         version = try c.decodeIfPresent(Int.self, forKey: .version) ?? d.version
         enabled = try c.decodeIfPresent(Bool.self, forKey: .enabled) ?? d.enabled
         onboardingCompleted = try c.decodeIfPresent(Bool.self, forKey: .onboardingCompleted) ?? d.onboardingCompleted
+        checkForUpdates = try c.decodeIfPresent(Bool.self, forKey: .checkForUpdates) ?? d.checkForUpdates
         triggerButton = try c.decodeIfPresent(TriggerButton.self, forKey: .triggerButton) ?? d.triggerButton
         requiredModifier = try c.decodeIfPresent(RequiredModifier.self, forKey: .requiredModifier) ?? d.requiredModifier
         toggleShortcut = try? c.decodeIfPresent(KeyCombo.self, forKey: .toggleShortcut)
