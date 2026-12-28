@@ -2,7 +2,7 @@
 # Creates the self-signed certificate that GitHub Actions signs releases with.
 #
 #   scripts/make-release-cert.sh                 # create it in ~/.mouseline-release-signing
-#   scripts/make-release-cert.sh --set-secrets   # also store it as repository secrets (gh)
+#   scripts/make-release-cert.sh --set-secrets   # also store it as release-signing environment secrets (gh)
 #
 # Why: an ad-hoc signature changes with every build, and macOS ties the Accessibility
 # permission to the signature, so every update would make users grant it again. Releases
@@ -82,9 +82,9 @@ sha1="$(openssl pkcs12 ${legacy[@]+"${legacy[@]}"} -in "$P12" -passin "file:$PAS
 echo "SHA-1: $sha1"
 
 if $set_secrets; then
-  base64 < "$P12" | gh secret set RELEASE_SIGNING_P12
-  tr -d '\n' < "$PASSWORD_FILE" | gh secret set RELEASE_SIGNING_P12_PASSWORD
-  echo "Stored RELEASE_SIGNING_P12 and RELEASE_SIGNING_P12_PASSWORD in the repository secrets."
+  base64 < "$P12" | tr -d '\r\n' | gh secret set RELEASE_SIGNING_P12 --env release-signing
+  tr -d '\n' < "$PASSWORD_FILE" | gh secret set RELEASE_SIGNING_P12_PASSWORD --env release-signing
+  echo "Stored RELEASE_SIGNING_P12 and RELEASE_SIGNING_P12_PASSWORD in the release-signing environment secrets."
 else
   echo "Store it for GitHub Actions with: $0 --set-secrets"
 fi

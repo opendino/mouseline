@@ -28,8 +28,8 @@ jobs:
           python3 -I scripts/check-strings.py
           git diff --exit-code -- Support/
 
-      - name: Build the universal app (ad hoc signed)
-        run: SIGN_IDENTITY="-" scripts/build-app.sh
+      - name: Build the Apple Silicon app (ad hoc signed)
+        run: ARCHS=arm64 SIGN_IDENTITY="-" scripts/build-app.sh
 
       - name: Upload the app
         uses: actions/upload-artifact@v5
