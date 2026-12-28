@@ -291,3 +291,21 @@ plist.NSAppleEventsUsageDescription: O MouseLine só envia Apple Events quando v
 290: Gestos desativados no %@
 291: Gestos ativados no %@
 292: Maximizar ou restaurar janela
+293	Buscar atualizações automaticamente
+294	Buscar atualizações…
+295	Buscando atualizações…
+296	Busca uma nova versão no GitHub e oferece uma atualização verificada.
+297	Não foi possível buscar atualizações. Tente novamente mais tarde.
+298	Não foi possível instalar a atualização.
+299	Baixar e instalar
+300	Baixar e instalar o MouseLine %@? O MouseLine será reiniciado.
+301	Baixando e instalando a atualização…
+302	O MouseLine não conseguiu substituir a cópia em execução no local atual.
+303	O MouseLine está atualizado.
+304	Atualização do MouseLine disponível
+305	A soma de verificação do download não confere.
+306	O download não é uma versão válida do MouseLine para este Mac.
+307	Não foi possível iniciar a nova versão nem restaurar a cópia anterior. A cópia anterior está salva em %@.
+308	Não foi possível iniciar a nova versão. A cópia anterior foi restaurada.
+309	Não foi possível baixar ou preparar a atualização. Tente novamente mais tarde.
+310	Não foi possível ejetar a imagem de disco da atualização. Os arquivos continuam em %@.

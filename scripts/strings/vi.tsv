@@ -291,3 +291,21 @@ plist.NSAppleEventsUsageDescription: MouseLine chỉ gửi Apple Events khi bạ
 290: Đã tắt cử chỉ trong %@
 291: Đã bật cử chỉ trong %@
 292: Phóng to hoặc khôi phục cửa sổ
+293	Tự động kiểm tra bản cập nhật
+294	Kiểm tra bản cập nhật…
+295	Đang kiểm tra bản cập nhật…
+296	Tìm bản phát hành mới trên GitHub và đề xuất bản cập nhật đã xác minh.
+297	Không thể kiểm tra bản cập nhật. Hãy thử lại sau.
+298	Không thể cài đặt bản cập nhật.
+299	Tải về và cài đặt
+300	Bạn muốn tải về và cài đặt MouseLine %@? MouseLine sẽ khởi động lại.
+301	Đang tải và cài đặt bản cập nhật…
+302	MouseLine không thể thay thế bản đang chạy tại vị trí hiện tại.
+303	MouseLine đã ở phiên bản mới nhất.
+304	Có bản cập nhật MouseLine
+305	Mã kiểm tra của tệp tải về không khớp.
+306	Tệp tải về không phải bản phát hành MouseLine hợp lệ cho máy Mac này.
+307	Không thể khởi động phiên bản mới hay khôi phục bản trước. Bản trước được lưu tại %@.
+308	Không thể khởi động phiên bản mới. Đã khôi phục bản trước.
+309	Không thể tải về hoặc chuẩn bị bản cập nhật. Hãy thử lại sau.
+310	Không thể tháo ảnh đĩa cập nhật. Các tệp vẫn còn ở %@.

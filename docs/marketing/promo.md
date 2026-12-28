@@ -45,7 +45,7 @@ shell command or an AppleScript.
   as usual. Turn gestures off in games, 3D tools and remote desktops.
 - **Feels native.** Liquid Glass on macOS 26, a System Settings-style window, a glowing trail
   while you draw, light and dark themes, 20 languages.
-- **Private by design.** No network, no analytics. The keyboard is only observed while you
+- **Private by design.** No analytics. The updater contacts GitHub for manual or opt-in update checks and approved installs. The keyboard is only observed while you
   draw, to catch Esc.
 - **Free and open source** (Apache 2.0).
 
@@ -60,7 +60,7 @@ Requires macOS 13 or later; Apple silicon and Intel.
 - Custom shapes and per-app gestures
 - Calibration that learns your strokes
 - Liquid Glass design, light/dark, 20 languages
-- No network access, open source
+- Open source, no telemetry, optional GitHub update checks
 
 ## Keywords
 

@@ -20,5 +20,9 @@ let package = Package(
             name: "MouseLineCoreTests",
             dependencies: ["MouseLineCore"]
         ),
+        .testTarget(
+            name: "MouseLineTests",
+            dependencies: ["MouseLine"]
+        ),
     ]
 )

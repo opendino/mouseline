@@ -5,9 +5,9 @@
 ![macOS 13+](https://img.shields.io/badge/macOS-13%2B-blue)
 [![License: Apache 2.0](https://img.shields.io/badge/License-Apache_2.0-green.svg)](LICENSE)
 
-**Draw a line. Get it done.** Mouse gestures for macOS: hold the **right mouse button** (or
-the middle one), draw a shape, release — and a window snaps to half the screen, a page goes
-back, music pauses, your shortcut fires. A short click still works normally.
+MouseLine turns mouse strokes into actions on macOS. Draw a line to tile a window, or
+assign a shape to go back in your browser, pause music, or run your own shortcut.
+[Try your first gesture](#using-mouseline) with the steps below.
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/opendino/mouseline/main/install.sh | bash
@@ -19,15 +19,19 @@ macOS shows for apps from the internet that are not notarized yet. Or use Homebr
 [latest release](https://github.com/opendino/mouseline/releases/latest); see
 [Installation](#installation).
 
+[![MouseLine’s welcome guide recognizes Left and illustrates a window tiled on the left half of the screen.](docs/images/left-gesture.webp)](docs/images/left-gesture.webp)
+
+*The built-in Left gesture tiles the focused window to the left half of the screen.*
+
 - Lives in the menu bar, no Dock icon.
 - 32 built-in shapes: lines, diagonals, L corners, U / arch, C, chevrons — each in
   both drawing directions.
 - A glowing trail follows the cursor while you draw (color and width are adjustable).
 - Press **Esc** while drawing to cancel.
-- Every shape can be bound to an action from the Settings window. Shapes without an
-  action are ignored: drawing one simply gives you a normal right click.
-- **Hold still to open the context menu**: press and hold without moving and the menu
-  opens right away, so press–drag–release menu selection keeps working.
+- Every shape can be bound to an action from the Settings window. An unassigned shape
+  acts as a normal click of your trigger button.
+- A short click still works normally. **Hold still to open the context menu** and use
+  press–drag–release to select a menu item.
 - **Excluded apps**: turn gestures off in apps where right-dragging matters (3D tools,
   games, remote desktops, virtual machines). The app under the cursor decides. The menu bar
   icon has a one-click "Disable in *current app*" toggle.
@@ -35,12 +39,9 @@ macOS shows for apps from the internet that are not notarized yet. Or use Homebr
   but Tile Left everywhere else), or turn it off there.
 - **Custom gestures**: draw your own shape in Settings and give it a name and an action.
   MouseLine warns you when it is too similar to an existing one.
-- **Calibration**: draw Left, Right, Up and Down twice each with your real trigger
-  button, anywhere on screen. MouseLine fits the recognition tolerance and the minimum
-  gesture length to your hand and keeps your strokes as personal examples, so shapes are
-  recognized the way you draw them. Nothing runs while the calibration sheet is open.
-- **Recognition test area**: draw a stroke with the left mouse button and see the closest
-  shapes, their distances, and what would happen — without running anything.
+- **Calibration** adjusts the minimum gesture length and recognition tolerance using
+  your strokes as personal examples.
+- **Recognition** previews the closest shapes, their distances, and the matched action.
 - **Trigger options**: right or middle button, an optional required modifier key
   (⌥ ⌃ ⌘ ⇧), and a global shortcut that turns gestures on and off.
 - **Feedback**: optional sound and haptic feedback (Force Touch trackpads) on a recognized
@@ -56,17 +57,54 @@ macOS shows for apps from the internet that are not notarized yet. Or use Homebr
 
 ## Using MouseLine
 
-Hold the configured right or middle mouse button, draw a shape over the focused window,
-and release. MouseLine recognizes the gesture and runs the action assigned to that shape.
-You can change assignments in **Settings → Gestures** by opening a gesture's **Action**
-menu.
+### 1. Allow Accessibility access
 
-For the new **Maximize or restore window** action, choose it under the **Window** actions
-in that menu. The first gesture fills the usable desktop while keeping the menu bar and
-Dock available. Drawing the same gesture again restores the window's previous size and
-position, including a previous tiled half. The default **Up** gesture remains **Maximize**,
-so assign **Maximize or restore window** to another gesture when you want the toggle
-behavior.
+On first launch, click **Open Accessibility Settings…** in the welcome guide. In macOS
+**System Settings → Privacy & Security → Accessibility**, turn on **MouseLine**. Use the
+default **Right button**, or select **Middle button** in the guide. You can reopen the
+guide from the MouseLine menu bar icon with **Welcome Guide…**.
+
+[![Welcome guide cards showing Open Accessibility Settings and the Right button and Middle button options.](docs/images/accessibility.webp)](docs/images/accessibility.webp)
+
+*The welcome guide updates when Accessibility access is active.*
+
+### 2. Draw a default gesture
+
+Click a resizable window to focus it. Hold your trigger button, move the pointer in a
+straight line from right to left, and release. With the default bindings, **Left** runs
+**Tile window left**. Start moving as soon as you press so the stroke starts before the
+context menu opens.
+
+### 3. Assign a diagonal to maximize or restore
+
+From the MouseLine menu bar icon, open **Settings… → Gestures**. In the **Diagonal**
+section, find **Diagonal ↗**. Turn on **Show unassigned** if the row is hidden. Open its
+action picker, labeled **No action** by default. Choose **Maximize or restore window**
+in the **Window** group. The default **Up** gesture is **Maximize window**.
+
+[![The Diagonal ↗ row has a starting dot at the lower left and a No action picker on the right.](docs/images/diagonal-action.webp)](docs/images/diagonal-action.webp)
+
+*The dot marks where to start drawing the diagonal.*
+
+### 4. Try the diagonal twice
+
+Refocus the window you tiled in step 2. Hold your trigger button, draw from the lower
+left to the upper right, and release. The window fills the usable screen area, with the
+menu bar and Dock still available. Draw the same diagonal again to restore the window
+to its previous size and position on the left half of the screen.
+
+### 5. Check recognition and calibrate if needed
+
+In **Settings → Recognition**, draw in the **Test area** with the **left mouse button**.
+The pane previews the closest shapes and the action MouseLine would run. If your stroke
+is too short, try a longer line. If gestures are still hard to match, open
+**Settings → Calibration** and click **Calibrate…**. With your usual trigger button,
+draw **Left**, **Right**, **Up**, and **Down** twice each, then click **Save**. The
+calibration sheet only measures your strokes.
+
+[![Recognition pane with a dotted test area and a result row below it.](docs/images/recognition.webp)](docs/images/recognition.webp)
+
+*Use the result below the drawing area to check a stroke before trying it on a window.*
 
 ## Privacy
 
@@ -411,7 +449,7 @@ can still warn on first launch. Keep the same certificate across releases.
 
 See [docs/FEATURES.md](docs/FEATURES.md). Still open: a notarized release (needs a
 Developer ID), which also unlocks the official Homebrew cask (`brew install --cask mouseline`
-without a tap), and automatic updates.
+without a tap).
 
 ## License
 

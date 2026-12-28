@@ -2,6 +2,15 @@
 
 All notable changes to MouseLine. Versions follow [Semantic Versioning](https://semver.org).
 
+## 0.1.7
+
+- Added **Check for Updates…** to Settings → General. Enabling automatic checks starts
+  a check immediately. Each installation still requires explicit approval.
+- The updater validates the stable GitHub release, its checksum, the arm64 app's identifier
+  and version, and the pinned project signature. It replaces the running copy atomically
+  and restores the previous copy if the new app fails to start.
+- Localized update prompts, progress and errors in all supported languages.
+
 ## 0.1.6
 
 - Added an automatic update preference in Settings → General. MouseLine checks the latest GitHub release, verifies its SHA-256 checksum, and offers to install it directly.

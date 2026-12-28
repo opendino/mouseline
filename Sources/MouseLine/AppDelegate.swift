@@ -20,7 +20,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     private let hud = HUD.shared
     private let settingsModel = SettingsModel()
     private let hotKeys = HotKeyCenter()
-    private var updater: UpdateController!
+    private let updater = UpdateController()
     private var monitor: GestureMonitor!
     private var statusItem: NSStatusItem!
     private var settingsWindow: NSWindow?
@@ -33,6 +33,25 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
             NSApp.terminate(nil)
             return
         }
+        if UpdateRelaunch.isRequested {
+            Task {
+                guard await UpdateRelaunch.waitForPreviousInstance() else {
+                    NSApp.terminate(nil)
+                    return
+                }
+                start()
+            }
+        } else {
+            start()
+        }
+    }
+
+    func applicationShouldTerminate(_ sender: NSApplication) -> NSApplication.TerminateReply {
+        // Let the updater commit or undo its replacement before honoring Quit.
+        updater.phase == .installing ? .terminateCancel : .terminateNow
+    }
+
+    private func start() {
         guard SingleInstance.claim() else {
             NSApp.terminate(nil)
             return
@@ -87,8 +106,14 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         let needsOnboarding = !store.config.onboardingCompleted || !Permissions.isAccessibilityTrusted
             || (AppMover.isAppBundle && !AppMover.isInApplicationsFolder && !store.config.onboardingCompleted)
         if needsOnboarding { openOnboarding() }
-        updater = UpdateController(store: store)
-        updater.checkIfEnabled()
+        store.$config
+            .map(\.checkForUpdates)
+            .removeDuplicates()
+            .sink { [weak self] enabled in
+                Task { @MainActor in self?.updater.setAutomaticChecks(enabled) }
+            }
+            .store(in: &cancellables)
+        updater.setAutomaticChecks(store.config.checkForUpdates)
         monitor.start()
     }
 
@@ -329,7 +354,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
 
     @objc func openSettings() {
         if settingsWindow == nil {
-            let window = SettingsWindow.make(store: store, state: state, model: settingsModel) { [weak self] title in
+            let window = SettingsWindow.make(store: store, state: state, model: settingsModel, updater: updater) { [weak self] title in
                 self?.settingsWindow?.title = title
             }
             window.center()

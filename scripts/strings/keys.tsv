@@ -291,4 +291,22 @@
 290	Gestures off in %@
 291	Gestures on in %@
 292	Maximize or restore window
+293	Check for updates automatically
+294	Check for Updates…
+295	Checking for updates…
+296	Checks GitHub for a new release and offers a verified update.
+297	Could not check for updates. Try again later.
+298	Could not install the update.
+299	Download and Install
+300	Download and install MouseLine %@? MouseLine will restart.
+301	Downloading and installing the update…
+302	MouseLine could not replace the running copy at its current location.
+303	MouseLine is up to date.
+304	MouseLine update available
+305	The download failed its checksum check.
+306	The download is not a valid MouseLine release for this Mac.
+307	The new version could not start or restore the previous copy. The previous copy is saved at %@.
+308	The new version could not start. The previous copy was restored.
+309	The update could not be downloaded or prepared. Try again later.
+310	The update disk image could not be ejected. Its files are still in %@.
 plist.NSAppleEventsUsageDescription	MouseLine sends Apple Events only when you draw a gesture bound to a “Run AppleScript” action, so that your script can control other apps.

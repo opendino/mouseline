@@ -145,6 +145,7 @@ struct SettingsDetail: View {
     @ObservedObject var store: ConfigStore
     @ObservedObject var state: AppState
     @ObservedObject var model: SettingsModel
+    let updater: UpdateController
     var onTitleChange: (String) -> Void = { _ in }
 
     private var actions: SettingsActions { SettingsActions(store: store, model: model) }
@@ -160,7 +161,7 @@ struct SettingsDetail: View {
     private var content: some View {
         switch actions.pane {
         case .general:
-            GeneralSettingsView(store: store, state: state)
+            GeneralSettingsView(store: store, state: state, updater: updater)
         case .gestures:
             GesturesView(store: store, scope: nil)
         case .appearance:
@@ -182,9 +183,14 @@ struct SettingsDetail: View {
 /// own treatment — a floating Liquid Glass sidebar on macOS 26, the translucent one before.
 @MainActor
 enum SettingsWindow {
-    static func make(store: ConfigStore, state: AppState, model: SettingsModel, onTitleChange: @escaping (String) -> Void) -> NSWindow {
+    static func make(
+        store: ConfigStore, state: AppState, model: SettingsModel, updater: UpdateController,
+        onTitleChange: @escaping (String) -> Void
+    ) -> NSWindow {
         let sidebar = NSHostingController(rootView: SettingsSidebar(store: store, state: state, model: model))
-        let detail = NSHostingController(rootView: SettingsDetail(store: store, state: state, model: model, onTitleChange: onTitleChange))
+        let detail = NSHostingController(rootView: SettingsDetail(
+            store: store, state: state, model: model, updater: updater, onTitleChange: onTitleChange
+        ))
         sidebar.sizingOptions = []
         detail.sizingOptions = []
 

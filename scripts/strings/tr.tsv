@@ -291,3 +291,21 @@ plist.NSAppleEventsUsageDescription	MouseLine, Apple Events'i yalnızca “Apple
 290: Jestler %@ içinde kapalı
 291: Jestler %@ içinde açık
 292: Pencereyi büyüt veya eski hâline getir
+293	Güncellemeleri otomatik denetle
+294	Güncellemeleri Denetle…
+295	Güncellemeler denetleniyor…
+296	Yeni bir sürüm için GitHub'ı denetler ve doğrulanmış güncellemeyi sunar.
+297	Güncellemeler denetlenemedi. Daha sonra yeniden deneyin.
+298	Güncelleme yüklenemedi.
+299	İndir ve Yükle
+300	MouseLine %@ indirilsin ve yüklensin mi? MouseLine yeniden başlatılacak.
+301	Güncelleme indiriliyor ve yükleniyor…
+302	MouseLine, çalışan kopyayı bulunduğu konumda değiştiremedi.
+303	MouseLine güncel.
+304	MouseLine güncellemesi var
+305	İndirilen dosyanın sağlama toplamı doğrulanamadı.
+306	İndirilen paket bu Mac için geçerli bir MouseLine sürümü değil.
+307	Yeni sürüm başlatılamadı ve önceki kopya geri yüklenemedi. Önceki kopya %@ konumunda saklanıyor.
+308	Yeni sürüm başlatılamadı. Önceki kopya geri yüklendi.
+309	Güncelleme indirilemedi veya hazırlanamadı. Daha sonra yeniden deneyin.
+310	Güncellemenin disk imajı çıkarılamadı. Dosyaları hâlâ %@ konumunda.

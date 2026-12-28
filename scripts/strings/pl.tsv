@@ -291,3 +291,21 @@ plist.NSAppleEventsUsageDescription: MouseLine wysyła Apple Events tylko wtedy,
 290: Gesty wyłączone w %@
 291: Gesty włączone w %@
 292: Maksymalizuj lub przywróć okno
+293	Automatycznie sprawdzaj aktualizacje
+294	Sprawdź uaktualnienia…
+295	Sprawdzanie uaktualnień…
+296	Sprawdza dostępność nowej wersji w serwisie GitHub i proponuje zweryfikowane uaktualnienie.
+297	Nie udało się sprawdzić uaktualnień. Spróbuj ponownie później.
+298	Nie udało się zainstalować uaktualnienia.
+299	Pobierz i zainstaluj
+300	Pobrać i zainstalować MouseLine %@? Aplikacja MouseLine uruchomi się ponownie.
+301	Pobieranie i instalowanie uaktualnienia…
+302	MouseLine nie mógł zastąpić uruchomionej kopii w jej obecnym położeniu.
+303	MouseLine jest aktualny.
+304	Dostępne jest uaktualnienie MouseLine
+305	Suma kontrolna pobranego pliku jest nieprawidłowa.
+306	Pobrany plik nie jest prawidłowym wydaniem MouseLine dla tego Maca.
+307	Nie udało się uruchomić nowej wersji ani przywrócić poprzedniej kopii. Poprzednia kopia jest zapisana w %@.
+308	Nie udało się uruchomić nowej wersji. Przywrócono poprzednią kopię.
+309	Nie udało się pobrać lub przygotować uaktualnienia. Spróbuj ponownie później.
+310	Nie udało się wysunąć obrazu dysku uaktualnienia. Jego pliki nadal znajdują się w %@.

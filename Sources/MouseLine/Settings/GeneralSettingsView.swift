@@ -42,6 +42,7 @@ final class GeneralModel: ObservableObject {
 struct GeneralSettingsView: View {
     @ObservedObject var store: ConfigStore
     @ObservedObject var state: AppState
+    @ObservedObject var updater: UpdateController
     @StateObject private var loginItem = LoginItemModel()
     @StateObject private var model = GeneralModel()
 
@@ -75,6 +76,11 @@ struct GeneralSettingsView: View {
             Section {
                 Toggle("Check for updates automatically", isOn: $store.config.checkForUpdates)
                     .help("Checks GitHub for a new release and offers a verified update.")
+                Button("Check for Updates…") { updater.checkNow() }
+                    .disabled(updater.phase != .idle)
+                if let status = updater.status {
+                    Text(verbatim: status).captionStyle()
+                }
                 Toggle("Launch at login", isOn: Binding(get: { loginItem.enabled }, set: { loginItem.set($0) }))
                 if let error = loginItem.error {
                     Text(verbatim: error).font(.caption).foregroundStyle(.red)

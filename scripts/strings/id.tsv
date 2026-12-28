@@ -291,3 +291,21 @@ plist.NSAppleEventsUsageDescription: MouseLine hanya mengirim Apple Events saat 
 290: Gerakan nonaktif di %@
 291: Gerakan aktif di %@
 292: Maksimalkan atau pulihkan jendela
+293	Periksa pembaruan secara otomatis
+294	Periksa Pembaruan…
+295	Memeriksa pembaruan…
+296	Memeriksa rilis baru di GitHub dan menawarkan pembaruan terverifikasi.
+297	Tidak dapat memeriksa pembaruan. Coba lagi nanti.
+298	Tidak dapat memasang pembaruan.
+299	Unduh dan Pasang
+300	Unduh dan pasang MouseLine %@? MouseLine akan dimulai ulang.
+301	Mengunduh dan memasang pembaruan…
+302	MouseLine tidak dapat mengganti salinan yang sedang berjalan di lokasi saat ini.
+303	MouseLine sudah menggunakan versi terbaru.
+304	Pembaruan MouseLine tersedia
+305	Checksum unduhan tidak cocok.
+306	Unduhan ini bukan rilis MouseLine yang valid untuk Mac ini.
+307	Versi baru tidak dapat dijalankan dan salinan sebelumnya tidak dapat dipulihkan. Salinan sebelumnya tersimpan di %@.
+308	Versi baru tidak dapat dijalankan. Salinan sebelumnya telah dipulihkan.
+309	Pembaruan tidak dapat diunduh atau disiapkan. Coba lagi nanti.
+310	Citra disk pembaruan tidak dapat dikeluarkan. Berkasnya masih ada di %@.

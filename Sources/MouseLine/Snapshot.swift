@@ -52,7 +52,9 @@ enum Snapshot {
             guard shouldRender(name) else { continue }
             // The real pane title, as the settings window shows it.
             var built: NSWindow?
-            let window = SettingsWindow.make(store: store, state: state, model: model) { built?.title = $0 }
+            let window = SettingsWindow.make(store: store, state: state, model: model, updater: UpdateController()) {
+                built?.title = $0
+            }
             built = window
             show(window, name: name, in: folder)
         }

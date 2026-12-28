@@ -291,3 +291,21 @@ plist.NSAppleEventsUsageDescription: MouseLine n’envoie des Apple Events que l
 290: Gestes désactivés dans %@
 291: Gestes activés dans %@
 292: Agrandir ou restaurer la fenêtre
+293	Rechercher automatiquement les mises à jour
+294	Rechercher des mises à jour…
+295	Recherche de mises à jour…
+296	Recherche une nouvelle version sur GitHub et propose une mise à jour vérifiée.
+297	Impossible de rechercher des mises à jour. Réessayez plus tard.
+298	Impossible d’installer la mise à jour.
+299	Télécharger et installer
+300	Télécharger et installer MouseLine %@ ? MouseLine va redémarrer.
+301	Téléchargement et installation de la mise à jour…
+302	MouseLine n’a pas pu remplacer la copie en cours d’exécution à son emplacement actuel.
+303	MouseLine est à jour.
+304	Une mise à jour de MouseLine est disponible
+305	La somme de contrôle du téléchargement ne correspond pas.
+306	Le téléchargement n’est pas une version valide de MouseLine pour ce Mac.
+307	Impossible de lancer la nouvelle version ou de restaurer la copie précédente. La copie précédente est conservée à l’emplacement %@.
+308	Impossible de lancer la nouvelle version. La copie précédente a été restaurée.
+309	Impossible de télécharger ou de préparer la mise à jour. Réessayez plus tard.
+310	Impossible d’éjecter l’image disque de la mise à jour. Ses fichiers sont toujours à l’emplacement %@.
