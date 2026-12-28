@@ -66,7 +66,7 @@ combination.
 
 | Group | Actions |
 |---|---|
-| Window | Tile left / right / top / bottom, maximize, center, move to next display, toggle full screen, minimize, close |
+| Window | Tile left / right / top / bottom, maximize, maximize or restore, center, move to next display, toggle full screen, minimize, close |
 | App | Hide, quit (Finder is hidden instead of quit), open an application — optionally a new instance with command-line arguments |
 | Navigation | Back / Forward, open a URL |
 | System | Mission Control, show desktop, lock screen, sleep display |
@@ -79,7 +79,6 @@ Assign **Maximize or restore window** to a gesture to fill the usable desktop wi
 entering full screen. Repeat the gesture to return that window to its previous size and
 position, including a tiled half. MouseLine remembers each window separately while it
 runs. If you move or resize the window manually, the next gesture starts from that layout.
-
 
 **Back / Forward** send ⌘[ / ⌘] to Apple apps that ignore the extra mouse buttons
 (Safari, Safari Technology Preview, Finder, System Settings, App Store, Music, Podcasts, TV,
