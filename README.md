@@ -54,6 +54,20 @@ macOS shows for apps from the internet that are not notarized yet. Or use Homebr
   the trail); blur materials and bordered buttons on macOS 13–15.
 - Settings can be exported, imported and reset (Settings → General).
 
+## Using MouseLine
+
+Hold the configured right or middle mouse button, draw a shape over the focused window,
+and release. MouseLine recognizes the gesture and runs the action assigned to that shape.
+You can change assignments in **Settings → Gestures** by opening a gesture's **Action**
+menu.
+
+For the new **Maximize or restore window** action, choose it under the **Window** actions
+in that menu. The first gesture fills the usable desktop while keeping the menu bar and
+Dock available. Drawing the same gesture again restores the window's previous size and
+position, including a previous tiled half. The default **Up** gesture remains **Maximize**,
+so assign **Maximize or restore window** to another gesture when you want the toggle
+behavior.
+
 ## Privacy
 
 MouseLine makes no network connections and collects nothing. It observes the mouse
