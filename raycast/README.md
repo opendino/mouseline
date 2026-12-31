@@ -11,10 +11,6 @@ from Raycast.
 | Open MouseLine Settings | Opens the settings window |
 | Calibrate Gestures | Opens calibration, which fits recognition to how you draw |
 
-Requires MouseLine 0.1.0 or later:
-
-```bash
-brew install --cask opendino/tap/mouseline
-```
+Requires [MouseLine 0.1.0 or later](https://github.com/opendino/mouseline#installation).
 
 The commands use MouseLine's `mouseline://` URLs, so they also work as hotkeys or quicklinks.

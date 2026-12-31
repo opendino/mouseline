@@ -13,11 +13,9 @@ assign a shape to go back in your browser, pause music, or run your own shortcut
 curl -fsSL https://raw.githubusercontent.com/opendino/mouseline/main/install.sh | bash
 ```
 
-Installs or updates MouseLine in `/Applications` without the "cannot be opened" warning
-macOS shows for apps from the internet that are not notarized yet. Or use Homebrew,
-`brew install --cask opendino/tap/mouseline`, or the DMG from the
-[latest release](https://github.com/opendino/mouseline/releases/latest); see
-[Installation](#installation).
+This script installs or updates MouseLine in `/Applications`. You can also download the
+DMG from the [latest release](https://github.com/opendino/mouseline/releases/latest).
+See [Installation](#installation) for details.
 
 [![MouseLine’s welcome guide recognizes Left and illustrates a window tiled on the left half of the screen.](docs/images/left-gesture.webp)](docs/images/left-gesture.webp)
 
@@ -144,7 +142,7 @@ Default bindings: **Left** / **Right** tile the window, **Up** maximizes, **Down
 
 New release downloads require macOS 13 or later on Apple Silicon. The original 0.1.0 release also supports Intel.
 
-1. Install MouseLine in one of three ways:
+1. Choose the install script or the DMG.
    - **Install script** (recommended until MouseLine is notarized):
 
      ```bash
@@ -156,7 +154,6 @@ New release downloads require macOS 13 or later on Apple Silicon. The original 0
      macOS does not stop the first launch, because files downloaded with `curl` are not
      quarantined. Run it again to update. [Read the script](install.sh) first if you like:
      it is short.
-   - **Homebrew**: `brew install --cask opendino/tap/mouseline`, then skip to step 3.
    - **DMG**: download `MouseLine-<version>.dmg` from the
      [releases page](https://github.com/opendino/mouseline/releases).
 2. Open the DMG and drag **MouseLine** onto the **Applications** folder next to it.
@@ -169,10 +166,9 @@ New release downloads require macOS 13 or later on Apple Silicon. The original 0
 
 ### If macOS blocks the app
 
-MouseLine is not notarized by Apple yet, so when it comes from a browser download or
-Homebrew, Gatekeeper stops the first launch with a message that Apple cannot check it for
-malicious software. The [install script](#installation) avoids this. Otherwise, if you
-trust the download:
+Apple has not yet notarized MouseLine. If you downloaded the DMG in a browser,
+macOS may block the first launch and say that Apple cannot check the app for
+malicious software. If you trust the download, follow the steps for your macOS version.
 
 - **macOS 13 and 14**: right-click (or Control-click) MouseLine in Applications, choose
   **Open**, then **Open** again in the dialog.
@@ -447,9 +443,7 @@ can still warn on first launch. Keep the same certificate across releases.
 
 ## Roadmap
 
-See [docs/FEATURES.md](docs/FEATURES.md). Still open: a notarized release (needs a
-Developer ID), which also unlocks the official Homebrew cask (`brew install --cask mouseline`
-without a tap).
+See [docs/FEATURES.md](docs/FEATURES.md). A notarized release requires a Developer ID.
 
 ## License
 

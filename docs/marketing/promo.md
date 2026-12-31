@@ -1,6 +1,6 @@
 # MouseLine — promotional text
 
-Reusable copy for the README, the GitHub repository, release notes, Homebrew, Raycast and
+Reusable copy for the README, the GitHub repository, release notes, Raycast and
 social posts. Keep the facts in sync with the app.
 
 ## Name and taglines
@@ -19,7 +19,7 @@ Mouse gestures for macOS. Hold the right mouse button, draw a line or shape, rel
 MouseLine tiles a window, goes back, plays music or runs your shortcut, script or app.
 Native, private, open source. Liquid Glass design, 20 languages.
 
-## Short description (store / Raycast / Homebrew)
+## Short description (store / Raycast)
 
 MouseLine turns your mouse into a command line you draw. Hold the right (or middle) button,
 draw a shape and let go: windows snap to halves, pages go back and forward, music pauses,

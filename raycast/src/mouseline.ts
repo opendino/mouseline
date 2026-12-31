@@ -15,7 +15,7 @@ export async function send(command: string): Promise<void> {
     await showToast({
       style: Toast.Style.Failure,
       title: "MouseLine is not installed",
-      message: "Install it with Homebrew or from GitHub.",
+      message: "Download MouseLine from GitHub.",
       primaryAction: {
         title: "Open Download Page",
         onAction: () => open(DOWNLOAD_URL),

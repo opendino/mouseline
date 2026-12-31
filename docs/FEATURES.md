@@ -63,5 +63,4 @@ Status legend: ✅ done · 🚧 in progress · ⏳ later (needs a decision or ou
 | First notarized release | ⏳ | Needs an Apple Developer Program membership (Developer ID certificate) |
 | GitHub Releases + CI | ✅ | `.github/workflows`: tests, translations and build on every push; a `v*` tag publishes the DMG |
 | In-app updates | ✅ | Manual or opt-in launch checks in Settings → General. Installation requires approval and verifies the signed GitHub release |
-| Homebrew cask | ✅ | Tap `opendino/tap` (`scripts/update-cask.sh`); the official cask needs notarization |
 | Raycast extension | ✅ | `raycast/`, via `mouseline://` URLs; Store submission pending |
