@@ -2,6 +2,10 @@
 
 All notable changes to MouseLine. Versions follow [Semantic Versioning](https://semver.org).
 
+## 0.1.9
+
+- Fixed a brief flash of the trail dot on a plain right-click. The trail now appears only after the pointer moves more than 6 points from where you pressed the button.
+
 ## 0.1.8
 
 - Fixed Swift Testing compatibility in the updater transaction suite while retaining the verified updater safeguards.

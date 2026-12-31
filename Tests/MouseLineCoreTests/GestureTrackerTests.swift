@@ -16,18 +16,47 @@ struct GestureTrackerTests {
         return t.rightMouseUp(at: StrokePoint(x, 100))
     }
 
-    @Test func pressStartsTrackingAndKeyboardMonitoring() {
+    @Test func plainClickMonitorsEscapeWithoutShowingATrail() {
         var t = GestureTracker()
         let out = t.rightMouseDown(at: StrokePoint(5, 5), settings: settings, active: true)
         #expect(out.decision == .swallow)
-        #expect(out.effects == [.beginTrail(StrokePoint(5, 5)), .setKeyboardMonitoring(true)])
+        #expect(out.effects == [.setKeyboardMonitoring(true)])
         #expect(t.phase == .tracking)
+        #expect(t.rightMouseUp(at: StrokePoint(5, 5)) == .init(.replayDownThenPass, [.setKeyboardMonitoring(false)]))
+    }
+
+    @Test func jitterStaysInvisibleEvenWithHoldMenuDisabled() {
+        var t = GestureTracker()
+        var s = settings
+        s.holdToOpenMenu = false
+        _ = t.rightMouseDown(at: StrokePoint(100, 100), settings: s, active: true)
+        // Total travel exceeds the tolerance, but displacement never does.
+        for x in [103.0, 94, 106, 100] {
+            #expect(t.rightMouseDragged(to: StrokePoint(x, 100)) == .init(.swallow))
+        }
+        #expect(t.rightMouseUp(at: StrokePoint(100, 100)) == .init(.replayDownThenPass, [.setKeyboardMonitoring(false)]))
+    }
+
+    @Test func trailStartsOnceFromPressWhenDragExceedsTolerance() {
+        var t = GestureTracker()
+        var s = settings
+        s.holdMoveTolerance = 10
+        let start = StrokePoint(20, 20)
+        let edge = StrokePoint(26, 28)
+        let beyond = StrokePoint(28, 28)
+        _ = t.rightMouseDown(at: start, settings: s, active: true)
+        #expect(t.rightMouseDragged(to: edge).effects == [])
+        #expect(t.rightMouseDragged(to: beyond).effects == [.beginTrail(start), .extendTrail(beyond)])
+        #expect(t.points == [start, edge, beyond])
+        #expect(t.rightMouseDragged(to: start).effects == [.extendTrail(start)])
+        #expect(t.rightMouseDragged(to: beyond).effects == [.extendTrail(beyond)])
     }
 
     @Test func boundGestureRunsAction() {
         var t = GestureTracker()
         let out = drawRight(&t)
         #expect(out.decision == .swallow)
+        #expect(out.effects.first == .endTrail(animated: true))
         #expect(out.effects.contains(.setKeyboardMonitoring(false)))
         #expect(out.effects.contains { if case .runGesture(id: "Right", _) = $0 { return true }; return false })
         #expect(t.phase == .idle)
@@ -75,7 +104,7 @@ struct GestureTrackerTests {
         var t = GestureTracker()
         _ = t.rightMouseDown(at: StrokePoint(100, 100), settings: settings, active: true)
         _ = t.rightMouseDragged(to: StrokePoint(103, 101)) // tiny jitter is fine
-        #expect(t.holdTimerFired(serial: t.serial) == [.endTrail(animated: false), .setKeyboardMonitoring(false), .replayDownNow])
+        #expect(t.holdTimerFired(serial: t.serial) == [.setKeyboardMonitoring(false), .replayDownNow])
         #expect(t.phase == .passthrough)
         // The rest of the press goes to the app untouched.
         #expect(t.rightMouseDragged(to: StrokePoint(150, 150)) == .init(.pass))
@@ -109,16 +138,20 @@ struct GestureTrackerTests {
     @Test func missedButtonUpIsCleanedUpOnNextPress() {
         var t = GestureTracker()
         _ = t.rightMouseDown(at: StrokePoint(0, 0), settings: settings, active: true)
+        _ = t.rightMouseDragged(to: StrokePoint(20, 0))
         let out = t.rightMouseDown(at: StrokePoint(50, 50), settings: settings, active: true)
-        #expect(out.effects.first == .endTrail(animated: false))
-        #expect(out.effects.contains(.beginTrail(StrokePoint(50, 50))))
+        #expect(out.effects == [.endTrail(animated: false), .setKeyboardMonitoring(false), .setKeyboardMonitoring(true)])
         #expect(t.points == [StrokePoint(50, 50)])
+        #expect(t.rightMouseDragged(to: StrokePoint(51, 50)).effects == [])
     }
 
-    @Test func resetEndsTrailOnlyWhenTracking() {
+    @Test func resetEndsTrailOnlyAfterDrawingStarted() {
         var t = GestureTracker()
         #expect(t.reset() == [])
         _ = t.rightMouseDown(at: StrokePoint(0, 0), settings: settings, active: true)
+        #expect(t.reset() == [.setKeyboardMonitoring(false)])
+        _ = t.rightMouseDown(at: StrokePoint(0, 0), settings: settings, active: true)
+        _ = t.rightMouseDragged(to: StrokePoint(20, 0))
         #expect(t.reset() == [.endTrail(animated: false), .setKeyboardMonitoring(false)])
         #expect(t.phase == .idle)
     }

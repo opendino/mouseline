@@ -8,7 +8,7 @@ public struct TrackerSettings: Equatable, Sendable {
     /// Holding the button still for `holdDelay` seconds hands the press to the app (opens the context menu).
     public var holdToOpenMenu: Bool
     public var holdDelay: TimeInterval
-    /// How far (in points) the pointer may drift from the starting point and still count as "holding still".
+    /// Drifts within this radius (in points) count as holding still and show no trail.
     public var holdMoveTolerance: Double
     /// Upper bound on stored points; longer strokes are thinned out (recognition resamples anyway).
     public var maxPoints: Int
@@ -89,7 +89,7 @@ public struct GestureTracker {
     private var recognizer: Recognizer
     private var settings = TrackerSettings()
     private var start = StrokePoint(0, 0)
-    private var maxDisplacement = 0.0
+    private var isDrawing = false
 
     public init(recognizer: Recognizer = Recognizer()) {
         self.recognizer = recognizer
@@ -105,8 +105,7 @@ public struct GestureTracker {
     /// `active` is false when gestures are disabled globally or for the app under the cursor.
     public mutating func rightMouseDown(at p: StrokePoint, settings: TrackerSettings, active: Bool) -> Output {
         // A previous press whose button-up we never saw (e.g. the tap was disabled): drop it.
-        let cleanup = phase == .tracking ? reset() : []
-        phase = .idle
+        let cleanup = reset()
         guard active else { return Output(.pass, cleanup) }
 
         self.settings = settings
@@ -114,8 +113,7 @@ public struct GestureTracker {
         phase = .tracking
         points = [p]
         start = p
-        maxDisplacement = 0
-        return Output(.swallow, cleanup + [.beginTrail(p), .setKeyboardMonitoring(true)])
+        return Output(.swallow, cleanup + [.setKeyboardMonitoring(true)])
     }
 
     public mutating func rightMouseDragged(to p: StrokePoint) -> Output {
@@ -126,6 +124,12 @@ public struct GestureTracker {
             return Output(.swallow)
         case .tracking:
             guard append(p) else { return Output(.swallow) }
+            // Keep every sample for recognition, but don't paint a dot for click jitter.
+            if !isDrawing {
+                guard start.distance(to: p) > settings.holdMoveTolerance else { return Output(.swallow) }
+                isDrawing = true
+                return Output(.swallow, [.beginTrail(start), .extendTrail(p)])
+            }
             return Output(.swallow, [.extendTrail(p)])
         }
     }
@@ -143,43 +147,43 @@ public struct GestureTracker {
         case .tracking:
             append(p)
             let stroke = points
-            phase = .idle
-            points = []
             if settings.captureStrokes, StrokeGeometry.pathLength(stroke) >= settings.captureMinLength {
-                return Output(.swallow, [.endTrail(animated: true), .setKeyboardMonitoring(false), .capturedStroke(stroke)])
+                return Output(.swallow, finishTracking(animated: true) + [.capturedStroke(stroke)])
             }
             if case .gesture(let id, let distance) = recognizer.recognize(stroke, settings: settings.recognizer),
                settings.boundGestures.contains(id) {
-                return Output(.swallow, [.endTrail(animated: true), .setKeyboardMonitoring(false), .runGesture(id: id, distance: distance)])
+                return Output(.swallow, finishTracking(animated: true) + [.runGesture(id: id, distance: distance)])
             }
             // A click, an unknown shape, or a shape without an action: behave like a normal right click.
-            return Output(.replayDownThenPass, [.endTrail(animated: false), .setKeyboardMonitoring(false)])
+            return Output(.replayDownThenPass, finishTracking())
         }
     }
 
     public mutating func escapePressed() -> Output {
         guard phase == .tracking else { return Output(.pass) }
-        phase = .cancelled
-        points = []
-        return Output(.swallow, [.endTrail(animated: false), .setKeyboardMonitoring(false), .cancelled])
+        return Output(.swallow, finishTracking(next: .cancelled) + [.cancelled])
     }
 
     /// Called `settings.holdDelay` seconds after the press with the `serial` it was scheduled for.
     public mutating func holdTimerFired(serial: Int) -> [Effect] {
-        guard phase == .tracking, serial == self.serial, settings.holdToOpenMenu,
-              maxDisplacement <= settings.holdMoveTolerance
+        guard phase == .tracking, serial == self.serial, settings.holdToOpenMenu, !isDrawing
         else { return [] }
-        phase = .passthrough
-        points = []
-        return [.endTrail(animated: false), .setKeyboardMonitoring(false), .replayDownNow]
+        return finishTracking(next: .passthrough) + [.replayDownNow]
     }
 
     /// Abandons the current press (e.g. after the system disabled the event tap).
     public mutating func reset() -> [Effect] {
-        let wasTracking = phase == .tracking
-        phase = .idle
+        finishTracking()
+    }
+
+    private mutating func finishTracking(next: Phase = .idle, animated: Bool = false) -> [Effect] {
+        var effects: [Effect] = []
+        if isDrawing { effects.append(.endTrail(animated: animated)) }
+        if phase == .tracking { effects.append(.setKeyboardMonitoring(false)) }
+        phase = next
+        isDrawing = false
         points = []
-        return wasTracking ? [.endTrail(animated: false), .setKeyboardMonitoring(false)] : []
+        return effects
     }
 
     // MARK: - Points
@@ -189,7 +193,6 @@ public struct GestureTracker {
     private mutating func append(_ p: StrokePoint) -> Bool {
         if let last = points.last, last == p { return false }
         points.append(p)
-        maxDisplacement = max(maxDisplacement, start.distance(to: p))
         if points.count > settings.maxPoints {
             // Keep every other point (and always the newest one).
             let newest = points[points.count - 1]
